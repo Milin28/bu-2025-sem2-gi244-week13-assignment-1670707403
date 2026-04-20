@@ -3,17 +3,15 @@ using UnityEngine;
 public class MoveLeft : MonoBehaviour
 {
     public float speed = 10f;
+    private ObstacleObjectPool pool;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        pool = FindObjectOfType<ObstacleObjectPool>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // 1.17 stop moving left when the game is over
         GameObject player = GameObject.Find("Player");
         bool isGameOver = player.GetComponent<PlayerController>().gameOver;
         if (isGameOver)
@@ -25,7 +23,8 @@ public class MoveLeft : MonoBehaviour
 
         if (transform.position.x < -15 && gameObject.CompareTag("Obstacle"))
         {
-            Destroy(gameObject);
+
+            gameObject.SetActive(false);
         }
     }
 }
